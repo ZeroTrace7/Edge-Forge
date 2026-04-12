@@ -16,7 +16,7 @@ short_description: Stateful API fuzzing RL environment for edge-case discovery
 
 An RL environment where agents learn to discover bugs in a simulated loan-processing API by constructing payloads, managing session state, and exploring branching logic — things that random fuzzers can't do.
 
-![HF Space Status](https://img.shields.io/badge/HF%20Space-Deployed-green?logo=huggingface) ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue) ![OpenEnv Compliant](https://img.shields.io/badge/OpenEnv-100%25-brightgreen) ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker) ![License](https://img.shields.io/badge/License-BSD_3--Clause-blue)
+![Tests](https://github.com/SoumyaWasule/Edge-Forge/actions/workflows/test.yml/badge.svg) ![HF Space Status](https://img.shields.io/badge/HF%20Space-Deployed-green?logo=huggingface) ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue) ![OpenEnv Compliant](https://img.shields.io/badge/OpenEnv-100%25-brightgreen) ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker) ![License](https://img.shields.io/badge/License-BSD_3--Clause-blue)
 
 ---
 
@@ -263,6 +263,79 @@ The results demonstrate meaningful difficulty progression:
 - Hard tests stateful reasoning (requires understanding hidden internal state transitions)
 
 ---
+
+<details>
+<summary><b>Actual inference.py output (fallback agent, no LLM API key)</b></summary>
+
+```text
+[START] task=easy_task env=edge_forge_env model=Qwen/Qwen2.5-72B-Instruct
+[STEP] step=1 action=SET_FIELD(action=open_account) reward=-0.94 done=false error=null
+[STEP] step=2 action=SUBMIT reward=9.00 done=false error=null
+[STEP] step=3 action=SET_FIELD(action=verify_identity) reward=-0.94 done=false error=null
+[STEP] step=4 action=SET_FIELD(ssn=abc) reward=-0.89 done=false error=null
+[STEP] step=5 action=SUBMIT reward=94.00 done=false error=SSN must be numeric
+[STEP] step=6 action=SET_FIELD(action=open_account) reward=-0.94 done=false error=null
+[STEP] step=7 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=8 action=SET_FIELD(action=verify_identity) reward=-0.94 done=false error=null
+[STEP] step=9 action=SET_FIELD(ssn=abc) reward=-0.89 done=false error=null
+[STEP] step=10 action=SUBMIT reward=-1.00 done=false error=SSN must be numeric
+[END] success=true steps=10 score=0.990
+
+[START] task=medium_task env=edge_forge_env model=Qwen/Qwen2.5-72B-Instruct
+[STEP] step=1 action=SET_FIELD(age=25) reward=-0.94 done=false error=null
+[STEP] step=2 action=SET_FIELD(income=50000) reward=-0.89 done=false error=null
+[STEP] step=3 action=SUBMIT reward=9.00 done=false error=null
+[STEP] step=4 action=SET_FIELD(age=25) reward=-0.94 done=false error=null
+[STEP] step=5 action=SET_FIELD(income=50000) reward=-0.89 done=false error=null
+[STEP] step=6 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=7 action=SET_FIELD(age=25) reward=-0.94 done=false error=null
+[STEP] step=8 action=SET_FIELD(income=50000) reward=-0.89 done=false error=null
+[STEP] step=9 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=10 action=SET_FIELD(age=25) reward=-0.94 done=false error=null
+[STEP] step=11 action=SET_FIELD(income=50000) reward=-0.89 done=false error=null
+[STEP] step=12 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=13 action=SET_FIELD(age=25) reward=-0.94 done=false error=null
+[STEP] step=14 action=SET_FIELD(income=50000) reward=-0.89 done=false error=null
+[STEP] step=15 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=16 action=SET_FIELD(age=25) reward=-0.94 done=false error=null
+[STEP] step=17 action=SET_FIELD(income=50000) reward=-0.89 done=false error=null
+[STEP] step=18 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=19 action=SET_FIELD(age=25) reward=-0.94 done=false error=null
+[STEP] step=20 action=SET_FIELD(income=50000) reward=-0.89 done=false error=null
+[STEP] step=21 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=22 action=SET_FIELD(age=25) reward=-0.94 done=false error=null
+[STEP] step=23 action=SET_FIELD(income=50000) reward=-0.89 done=false error=null
+[STEP] step=24 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=25 action=SET_FIELD(age=25) reward=-0.94 done=false error=null
+[STEP] step=26 action=SET_FIELD(income=50000) reward=-0.89 done=false error=null
+[STEP] step=27 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=28 action=SET_FIELD(age=25) reward=-0.94 done=false error=null
+[STEP] step=29 action=SET_FIELD(income=50000) reward=-0.89 done=false error=null
+[STEP] step=30 action=SUBMIT reward=-1.00 done=true error=null
+[END] success=false steps=30 score=0.053
+
+[START] task=hard_task env=edge_forge_env model=Qwen/Qwen2.5-72B-Instruct
+[STEP] step=1 action=SET_FIELD(action=open_account) reward=-0.94 done=false error=null
+[STEP] step=2 action=SUBMIT reward=9.00 done=false error=null
+[STEP] step=3 action=SET_FIELD(action=verify_identity) reward=-0.94 done=false error=null
+[STEP] step=4 action=SUBMIT reward=94.00 done=false error=SSN missing during pending verification
+[STEP] step=5 action=SET_FIELD(action=open_account) reward=-0.94 done=false error=null
+[STEP] step=6 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=7 action=SET_FIELD(action=verify_identity) reward=-0.94 done=false error=null
+[STEP] step=8 action=SUBMIT reward=-1.00 done=false error=SSN missing during pending verification
+[STEP] step=9 action=SET_FIELD(action=open_account) reward=-0.94 done=false error=null
+[STEP] step=10 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=11 action=SET_FIELD(action=verify_identity) reward=-0.94 done=false error=null
+[STEP] step=12 action=SUBMIT reward=-1.00 done=false error=SSN missing during pending verification
+[STEP] step=13 action=SET_FIELD(action=open_account) reward=-0.94 done=false error=null
+[STEP] step=14 action=SUBMIT reward=-1.00 done=false error=null
+[STEP] step=15 action=SET_FIELD(action=verify_identity) reward=-0.94 done=false error=null
+[END] success=true steps=15 score=0.990
+```
+
+These are from a real run using `inference.py`'s deterministic fallback sequences (no LLM API key). Exit code: 0.
+
+</details>
 
 # 🧩 Why This Environment Is Hard for LLMs
 
